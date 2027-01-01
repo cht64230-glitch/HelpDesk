@@ -66,6 +66,39 @@ export async function updateUser(userId, data) {
     return user;
 }
 
+export async function updateUserRole(userId, role, currentUserId) {
+    ensureValidId(userId);
+
+    // an admin who changes their own role could leave the system without an admin
+    if (userId.toLowerCase() === currentUserId) {
+        throw new ApiError(400, 'You cannot change your own role');
+    }
+
+    const user = await userRepository.updateUserById(userId, { role }).lean();
+
+    if (!user) {
+        throw new ApiError(404, 'User not found');
+    }
+
+    return user;
+}
+
+export async function updateUserStatus(userId, isActive, currentUserId) {
+    ensureValidId(userId);
+
+    if (userId.toLowerCase() === currentUserId) {
+        throw new ApiError(400, 'You cannot change your own status');
+    }
+
+    const user = await userRepository.updateUserById(userId, { isActive }).lean();
+
+    if (!user) {
+        throw new ApiError(404, 'User not found');
+    }
+
+    return user;
+}
+
 export async function deactivateUser(userId, currentUserId) {
     ensureValidId(userId);
 
