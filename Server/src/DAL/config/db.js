@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 
-const connectDB = async () => {
+async function connectDB() {
     const mongoURI = process.env.MONGO_URI;
 
     if (!mongoURI) {
@@ -15,6 +15,6 @@ const connectDB = async () => {
         console.error('MongoDB connection failed:', error.message);
         process.exit(1);
     }
-};
+}
 
 export default connectDB;

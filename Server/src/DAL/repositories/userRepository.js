@@ -1,16 +1,25 @@
 import User from '../models/userModel.js';
 
-export const createUser = (data) => User.create(data);
+export function createUser(data) {
+    return User.create(data);
+}
 
-export const findAllUsers = () => User.find();
+export function findAllUsers() {
+    return User.find();
+}
 
-export const findUserById = (id) => User.findById(id);
+export function findUserById(id) {
+    return User.findById(id);
+}
 
-export const findUserByEmail = (email) => User.findOne({ email });
+export function findUserByEmail(email) {
+    return User.findOne({ email });
+}
 
+export function findUserByEmailWithPassword(email) {
+    return User.findOne({ email }).select('+password');
+}
 
-export const findUserByEmailWithPassword = (email) =>
-    User.findOne({ email }).select('+password');
-
-export const updateUserById = (id, data) =>
-    User.findByIdAndUpdate(id, data, { returnDocument: 'after', runValidators: true });
+export function updateUserById(id, data) {
+    return User.findByIdAndUpdate(id, data, { returnDocument: 'after', runValidators: true });
+}

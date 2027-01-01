@@ -1,4 +1,3 @@
-
 export const NOTIFICATION_TYPE = Object.freeze({
     NEW_TICKET: 'New Ticket',
     ASSIGNED: 'Assigned',

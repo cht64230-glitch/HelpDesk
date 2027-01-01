@@ -1,6 +1,5 @@
 import * as userService from '../../BL/services/userService.js';
 
-
 export async function createUser(req, res) {
     const user = await userService.createUser(req.body);
     res.status(201).json({ success: true, data: user });
