@@ -6,13 +6,14 @@ import helmet from 'helmet';
 import notFound from './API/middlewares/notFound.js';
 import errorMiddleware from './API/middlewares/errorMiddleware.js';
 import requestLogger from './API/middlewares/requestLogger.js';
+import authRoutes from './API/routes/authRoutes.js';
 
 const app = express();
 
+app.use(requestLogger);
 app.use(cors());
 app.use(helmet());
 app.use(express.json());
-app.use(requestLogger);
 
 
 app.get('/', (req, res) => {
@@ -22,6 +23,8 @@ app.get('/', (req, res) => {
     });
 });
 
+
+app.use('/api/auth', authRoutes);
 
 app.use(notFound);
 app.use(errorMiddleware);
