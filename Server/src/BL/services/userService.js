@@ -66,8 +66,13 @@ export async function updateUser(userId, data) {
     return user;
 }
 
-export async function deactivateUser(userId) {
+export async function deactivateUser(userId, currentUserId) {
     ensureValidId(userId);
+
+    // an admin who deactivates their own account could leave the system without an admin
+    if (userId.toLowerCase() === currentUserId) {
+        throw new ApiError(400, 'You cannot deactivate your own account');
+    }
 
     const user = await userRepository.updateUserById(userId, { isActive: false }).lean();
 

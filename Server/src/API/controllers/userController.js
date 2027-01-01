@@ -21,6 +21,6 @@ export async function updateUser(req, res) {
 }
 
 export async function deactivateUser(req, res) {
-    const user = await userService.deactivateUser(req.params.id);
+    const user = await userService.deactivateUser(req.params.id, req.user.id);
     res.status(200).json({ success: true, data: user });
 }
